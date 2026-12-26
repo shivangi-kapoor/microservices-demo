@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: boutique
+
+resources:
+  - ../../kubernetes-manifests
+
+patches:
+  - path: remove-external-service.yaml
+
+images:
+  - name: paymentservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/paymentservice
+    newTag: v0.1.0
+  - name: adservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/adservice
+    newTag: v0.1.0
+  - name: cartservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/cartservice
+    newTag: v0.1.0
+  - name: checkoutservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/checkoutservice
+    newTag: v0.1.0
+  - name: currencyservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/currencyservice
+    newTag: v0.1.0
+  - name: emailservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/emailservice
+    newTag: v0.1.0
+  - name: frontend
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/frontend
+    newTag: v0.1.0
+  - name: productcatalogservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/productcatalogservice
+    newTag: v0.1.0
+  - name: recommendationservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/recommendationservice
+    newTag: v0.1.0
+  - name: shippingservice
+    newName: 628082814631.dkr.ecr.ap-south-1.amazonaws.com/k8s-incident-agent/shippingservice
+    newTag: v0.1.0
